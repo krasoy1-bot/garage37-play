@@ -4,10 +4,10 @@
 
 ## Проверенная версия
 
-- Unity Web №4, Unity 6000.3.7f1, обычный плеер
-- SHA исходной версии `ccdc9d337bb14811d2b3b5406b86993f653dda0c`
-- Встроенный GUID `fb1c604607c24fc895ab545051bd9647`
-- SHA-256 файла Web.data.unityweb `890a1541d317d1579e7c45a8af7cf84d2e6c1b3a7e393d1fed860d3d44c7144a`
+- Unity Web №4.1, Unity 6000.3.7f1, обычный плеер
+- SHA исходной версии `ead4f57b830752abecc4806ad7653a51a178125e`
+- Встроенный GUID `090caef4e7244330a421608dfba00c63`
+- SHA-256 файла Web.data.unityweb `1e2eb0df76c67bbd63c283af15ee3a5500acd5522ec148b84f92c74ec1bfec52`
 
 ## Что проверить
 
