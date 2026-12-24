@@ -69,7 +69,7 @@
       worst=Math.max(worst,dt);peak=Math.max(peak,dt);if(dt>50)long++;
       if(now-start>=700){
         const scene=state>=100?"Тест "+(state-99):state===5?"Интро "+story.toFixed(1):state===6?"Игра":"G37";
-        hud.textContent=scene+" · "+Math.round(n*1000/(now-start))+" FPS · "+Math.round(worst)+"/"+Math.round(peak)+" мс · >50 "+long+" · "+canvas.width+"×"+canvas.height+" Q"+(tier+1);
+        hud.textContent="V5 · "+scene+" · "+Math.round(n*1000/(now-start))+" FPS · "+Math.round(worst)+"/"+Math.round(peak)+" мс · >50 "+long+" · "+canvas.width+"×"+canvas.height+" Q"+(tier+1);
         start=now;n=worst=0;
       }
     };
@@ -96,8 +96,11 @@
     document.getElementById("status").textContent="Не удалось запустить игру. Обновите страницу и проверьте соединение.";
     document.documentElement.dataset.unity="error";
   }
+  // Pages keeps stable filenames. Version all four URLs together between releases.
+  const rev=location.hostname==="krasoy1-bot.github.io"?"?rev=5":"";
+  if(rev)for(const key of ["dataUrl","frameworkUrl","codeUrl"])config[key]+=rev;
   const loader=document.createElement("script");
-  loader.src="Build/Web.loader.js";
+  loader.src="Build/Web.loader.js"+rev;
   loader.onerror=failed;
   loader.onload=async function(){
     try{
