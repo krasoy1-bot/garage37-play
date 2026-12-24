@@ -12,7 +12,7 @@
   #unity-canvas { position:fixed; inset:0; display:block; outline:none; }
   #garage-insets { position:fixed; inset:0; visibility:hidden; pointer-events:none;
     padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
-  #boot { position:fixed; inset:0; display:grid; place-content:center; text-align:center; pointer-events:none;
+  #boot { position:fixed; inset:0; display:grid; place-content:center; text-align:center; pointer-events:auto;
     font:500 14px/1.45 system-ui,sans-serif; color:#e9e2d9; background:radial-gradient(ellipse at center,#213038,#090d11); }
   #boot[hidden] {display:none}
   strong {font:bold clamp(22px,6vmin,44px) system-ui,sans-serif; letter-spacing:.07em}
@@ -54,23 +54,72 @@
   if(window.ResizeObserver)new ResizeObserver(schedule).observe(probe);
   canvas.addEventListener("contextmenu",event=>event.preventDefault());
   resize();
-  // Local-only diagnostics. Sample actual Unity updates, not the display refresh callback.
+  // Keep the cover until Unity has rendered the first menu frame. The loader
+  // promise can resolve well before Start() and the first WebGL draws.
+  let loaded=false, frames=0, loaderMs=0, firstMs=0, readyMs=0;
+  function showMenu(){
+    if(!loaded||frames<2)return;
+    readyMs=Math.round(performance.now());
+    boot.hidden=true;
+    document.documentElement.dataset.unity="ready";
+    schedule();
+    canvas.focus({preventScroll:true});
+  }
+  canvas.garageBoot=()=>{
+    if(++frames===1)firstMs=Math.round(performance.now());
+    if(frames===2){canvas.garageBoot=null;showMenu();}
+  };
+  // Only for ?perf=1. Use real Unity updates and retain the interval across
+  // scene changes. The first shot, hit and death can share a single frame.
   if(new URLSearchParams(location.search).get("perf")==="1"){
     const hud=document.createElement("output");
-    hud.style.cssText="position:fixed;z-index:99;top:calc(env(safe-area-inset-top) + 2px);left:50%;transform:translateX(-50%);background:#071019cf;color:#fff;padding:3px 6px;font:11px monospace;white-space:nowrap;pointer-events:none;border-radius:4px";
+    hud.style.cssText="position:fixed;z-index:99;top:calc(env(safe-area-inset-top) + 2px);left:50%;transform:translateX(-50%);background:#071019cf;color:#fff;padding:3px 6px;font:clamp(8px,1.02vw,11px) monospace;white-space:pre;text-align:center;pointer-events:none;border-radius:4px";
     document.body.append(hud);
-    let last=0,start=0,n=0,worst=0,long=0,mode=-1,peak=0;
-    canvas.garageMeasure=(state,tier,story)=>{
-      const now=performance.now();
-      if(mode!==state||!last||document.hidden){
-        mode=state;last=start=now;n=worst=long=peak=0;return;
+    const history=new Uint16Array(240), bins=new Uint16Array(501);
+    let last=0,start=0,n=0,mode=-1,peak=0,long=0,cursor=0,used=0;
+    const windows=[0,0,0,0], maxima=[0,0,0,0];
+    function percentile(part){
+      let rank=Math.ceil(part*used);
+      for(let i=0;i<bins.length;i++)if((rank-=bins[i])<=0)return i;
+      return 0;
+    }
+    function reset(now){
+      start=now;n=peak=long=cursor=used=0;bins.fill(0);windows.fill(0);maxima.fill(0);
+    }
+    function report(){
+      return {loaderMs,firstMs,readyMs,state:mode,peakMs:Math.round(peak),long,
+        p95:percentile(.95),p99:percentile(.99),frames:used,enter:maxima[0],
+        shot:maxima[1],hit:maxima[2],death:maxima[3],width:canvas.width,height:canvas.height};
+    }
+    canvas.garageReport=report;
+    document.addEventListener("visibilitychange",()=>{last=0;windows.fill(0);});
+    canvas.garageMeasure=(state,tier,story,events)=>{
+      if(document.hidden||!readyMs)return;
+      const now=performance.now(),dt=last?now-last:0;
+      const entering=state!==mode;
+      if(entering){
+        reset(last||now);mode=state;
+        hud.textContent="";
+        hud.style.top=state>=100?"calc(env(safe-area-inset-top) + 13vh)":"calc(env(safe-area-inset-top) + 2px)";
+        windows[0]=now+300;
+      }else if(!last){start=now;n=0;}
+      last=now;
+      if(!dt)return;
+      for(let i=0;i<4;i++){
+        if(i>0&&(events&(1<<(i-1)))&&!maxima[i])windows[i]=now+300;
+        if(windows[i]&&now-dt<windows[i])maxima[i]=Math.max(maxima[i],Math.round(dt));
       }
-      const dt=now-last;last=now;n++;
-      worst=Math.max(worst,dt);peak=Math.max(peak,dt);if(dt>50)long++;
+      n++;peak=Math.max(peak,dt);if(dt>50)long++;
+      const bucket=Math.min(500,Math.round(dt));
+      if(used===history.length)bins[history[cursor]]--;else used++;
+      history[cursor]=bucket;bins[bucket]++;cursor=(cursor+1)%history.length;
       if(now-start>=700){
-        const scene=state>=100?"Тест "+(state-99):state===5?"Интро "+story.toFixed(1):state===6?"Игра":"G37";
-        hud.textContent="V7 · "+scene+" · "+Math.round(n*1000/(now-start))+" FPS · "+Math.round(worst)+"/"+Math.round(peak)+" мс · >50 "+long+" · "+canvas.width+"×"+canvas.height+" Q"+(tier+1);
-        start=now;n=worst=0;
+        const scene=state>=100?"Тест "+(state-99):state===5?"Интро "+story.toFixed(1):state===6?"Игра":"Меню";
+        const r=report();
+        const timing=state===6||state>=100?"Вход "+r.enter+" · выстрел "+(r.shot||"–")+" · попадание "+(r.hit||"–")+" · гибель "+(r.death||"–")+" мс":
+          "Загрузка "+loaderMs+" · первый кадр "+firstMs+" · меню "+readyMs+" мс";
+        hud.textContent="V8.0 · "+scene+" · "+Math.round(n*1000/(now-start))+" FPS · P95/99 "+r.p95+"/"+r.p99+" · пик "+r.peakMs+" мс · >50 "+long+" · "+canvas.width+"×"+canvas.height+" Q"+(tier+1)+"\n"+timing;
+        start=now;n=0;
       }
     };
   }
@@ -97,7 +146,7 @@
     document.documentElement.dataset.unity="error";
   }
   // Pages keeps stable filenames. Version all four URLs together between releases.
-  const rev=location.hostname==="krasoy1-bot.github.io"?"?rev=7":"";
+  const rev=location.hostname==="krasoy1-bot.github.io"?"?rev=8":"";
   if(rev)for(const key of ["dataUrl","frameworkUrl","codeUrl"])config[key]+=rev;
   const loader=document.createElement("script");
   loader.src="Build/Web.loader.js"+rev;
@@ -105,10 +154,10 @@
   loader.onload=async function(){
     try{
       await createUnityInstance(canvas,config,p=>{bar.value=p;});
-      boot.hidden=true;
-      document.documentElement.dataset.unity="ready";
-      schedule();
-      canvas.focus({preventScroll:true});
+      loaded=true;
+      loaderMs=Math.round(performance.now());
+      document.getElementById("status").textContent="Подготовка света и материалов";
+      showMenu();
     }catch(e){failed(e);}
   };
   document.body.appendChild(loader);
