@@ -1,0 +1,177 @@
+# Авторы и материалы «Автомастерской»
+
+Здесь перечислены ресурсы исходной сборки №21, адаптированные для Unity. Модели получили новые координаты, перенос весов и анимаций. Текстуры перекодированы в PNG, звук в WAV. Условия каждого стороннего материала сохраняются. Сведения о моделях и музыке доступны в игре в разделе «Авторы».
+
+## Персонажи
+
+[Набор Zombies](https://vinish.dev/free-3d-models/zombies/) от vinish.dev по [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Строки авторства из CREDITS.txt для восьми выбранных моделей приведены ниже.
+
+~~~text
+"Zombie Walker" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Zombie Office Worker" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Zombie Runner" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Zombie Soldier" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Zombie Nurse" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Bloated Zombie" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Zombie Brute" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+"Zombie Worker" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+~~~
+
+[Hiker](https://grab3d.com/models/characters/hiker/) от Grab3D по [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+Для public/cast19 упрощена геометрия, изменены текстуры, подготовлены атлас, пять обликов героя и привязка к игровому скелету. Движения персонажей реализованы в игре.
+
+## Мастерская и интерфейс
+
+Сцена, дополнения к ней и запечённые материалы мастерской входят в проект в виде игровых экспортов mesh.bin, parts.json, add.bin, add.json и текстур WebP. В проекте нет отдельных паспортов происхождения для каждой запечённой поверхности. Обложка menu-dawn.webp создана для игры с помощью OpenAI ImageGen. В интерфейсе используются системные шрифты.
+
+## Музыка и оригинальные эффекты
+
+«Холодный пуск» (workshop.m4a) — оригинальный инструментальный трек, созданный для этой игры в Sound (OpenAI). Из 104-секундной записи отобраны два фрагмента, соединённые плавным переходом, с выравниванием уровня и переводом в моно AAC 22 050 Гц. В игре применяется плавное зацикливание. Внешние записи в генератор не передавались.
+
+Для проекта с помощью Sound (OpenAI) созданы «Последний поворот» (pursuit.m4a), дыхание (breath0–2.pcm) и стекло (bottleGlass.pcm). Резервный фон «Под обшивкой» (stem0.pcm) сохранён из предыдущей версии проекта.
+
+## Записи Freesound
+
+Согласно ведомостям проекта все приведённые ниже записи предоставлены по [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Для игры использованы отобранные отрывки с обработкой уровня, фильтрацией, затуханием и перекодированием. Ключи без расширения обозначают файлы PCM в public. В thump от egomassive использована «Caida» Зерита Фримена (Zerit Freeman, CC0).
+
+### Шаги и шарканье
+
+| Фрагмент | Запись и автор | Старт · длина, с |
+|---|---|---|
+| concreteStep0 | [272301 · sturmankin](https://freesound.org/people/sturmankin/sounds/272301/) | 1.539 · 0.329 |
+| concreteStep1 | [272301 · sturmankin](https://freesound.org/people/sturmankin/sounds/272301/) | 3.439 · 0.329 |
+| concreteStep2 | [272301 · sturmankin](https://freesound.org/people/sturmankin/sounds/272301/) | 5.039 · 0.329 |
+| concreteStep3 | [272301 · sturmankin](https://freesound.org/people/sturmankin/sounds/272301/) | 9.759 · 0.329 |
+| concreteStep4 | [272301 · sturmankin](https://freesound.org/people/sturmankin/sounds/272301/) | 11.359 · 0.329 |
+| concreteStep5 | [272301 · sturmankin](https://freesound.org/people/sturmankin/sounds/272301/) | 14.959 · 0.329 |
+| gravelStep0 | [521590 · Fission9](https://freesound.org/people/Fission9/sounds/521590/) | 0.057 · 0.450 |
+| gravelStep1 | [521590 · Fission9](https://freesound.org/people/Fission9/sounds/521590/) | 0.657 · 0.450 |
+| gravelStep2 | [521590 · Fission9](https://freesound.org/people/Fission9/sounds/521590/) | 1.217 · 0.450 |
+| gravelStep3 | [521590 · Fission9](https://freesound.org/people/Fission9/sounds/521590/) | 1.757 · 0.450 |
+| gravelStep4 | [521590 · Fission9](https://freesound.org/people/Fission9/sounds/521590/) | 2.357 · 0.450 |
+| gravelStep5 | [521590 · Fission9](https://freesound.org/people/Fission9/sounds/521590/) | 2.977 · 0.450 |
+| concreteScrape0 | [480648 · craigsmith](https://freesound.org/people/craigsmith/sounds/480648/) | 14.075 · 0.412 |
+| concreteScrape1 | [480648 · craigsmith](https://freesound.org/people/craigsmith/sounds/480648/) | 14.515 · 0.412 |
+| concreteScrape2 | [480648 · craigsmith](https://freesound.org/people/craigsmith/sounds/480648/) | 14.975 · 0.412 |
+| concreteScrape3 | [480648 · craigsmith](https://freesound.org/people/craigsmith/sounds/480648/) | 15.455 · 0.412 |
+| concreteScrape4 | [480648 · craigsmith](https://freesound.org/people/craigsmith/sounds/480648/) | 15.995 · 0.412 |
+| concreteScrape5 | [480648 · craigsmith](https://freesound.org/people/craigsmith/sounds/480648/) | 16.495 · 0.412 |
+| gravelScrape0 | [189230 · Starvolt](https://freesound.org/people/Starvolt/sounds/189230/) | 2.944 · 0.421 |
+| gravelScrape1 | [189230 · Starvolt](https://freesound.org/people/Starvolt/sounds/189230/) | 4.044 · 0.421 |
+| gravelScrape2 | [189230 · Starvolt](https://freesound.org/people/Starvolt/sounds/189230/) | 5.124 · 0.421 |
+| gravelScrape3 | [189230 · Starvolt](https://freesound.org/people/Starvolt/sounds/189230/) | 8.104 · 0.421 |
+| gravelScrape4 | [189230 · Starvolt](https://freesound.org/people/Starvolt/sounds/189230/) | 12.124 · 0.421 |
+| gravelScrape5 | [189230 · Starvolt](https://freesound.org/people/Starvolt/sounds/189230/) | 15.204 · 0.421 |
+
+### Оружие и взрыв
+
+|Ключ|Автор и источник|Начало, с|Длина, с|
+|---|---|---:|---:|
+|gun0|[Heckler & Koch USP45 by areniporgen](https://freesound.org/people/areniporgen/sounds/734062/)|.020|0.840|
+|gun1|[AR15 - Single Shot by GeneralSigma](https://freesound.org/people/GeneralSigma/sounds/515322/)|0|0.580|
+|gun2|[Shotgun 001 - Single shot by pgi](https://freesound.org/people/pgi/sounds/257963/)|.016|1.260|
+|gun3|[Ar15-Real Recording.wav by SuperPhat](https://freesound.org/people/SuperPhat/sounds/432366/)|.046|0.137|
+|case0|[Brass bullet shell casing drop onto concrete, multiple takes by GrayJoy](https://freesound.org/people/GrayJoy/sounds/210102/)|.04|0.520|
+|case1|[Foley_Ammo_Bullet_Shell_Concrete_Drop_Sequence_Mono.wav by Nox_Sound](https://freesound.org/people/Nox_Sound/sounds/490309/)|0|0.440|
+|mag0|[Handgun clip change by CoalescenceGames](https://freesound.org/people/CoalescenceGames/sounds/812532/)|.053|0.480|
+|bolt0|[Handgun clip change by CoalescenceGames](https://freesound.org/people/CoalescenceGames/sounds/812532/)|.87|0.350|
+|mag1|[Assault Rifle Reload by qubodup](https://freesound.org/people/qubodup/sounds/815879/)|.012|1.160|
+|bolt1|[Assault Rifle Reload by qubodup](https://freesound.org/people/qubodup/sounds/815879/)|1.37|0.410|
+|mag2|[Pump Action Shotgun Cycle by Zott820](https://freesound.org/people/Zott820/sounds/370344/)|.025|0.700|
+|bolt2|[Pump Action Shotgun by awrmacd](https://freesound.org/people/awrmacd/sounds/387190/)|.13|0.560|
+|mag3|[Mag reload by SamsterBirdies](https://freesound.org/people/SamsterBirdies/sounds/363167/)|.08|0.680|
+|bolt3|[Mag reload by SamsterBirdies](https://freesound.org/people/SamsterBirdies/sounds/363167/)|1.49|0.490|
+|empty|[Taurus G2c Magazine Release by NoonerBear](https://freesound.org/people/NoonerBear/sounds/589845/)|.08|0.200|
+|blast|[Deep Explosion by Kodack](https://freesound.org/people/Kodack/sounds/258195/)|0|1.700|
+
+### Ремонт, баррикады и патроны
+
+| Ключ | Запись и автор | Старт, с | Длина, с |
+| --- | --- | ---: | ---: |
+| hammer0 | [Hammering_Wood.wav · CapsLok](https://freesound.org/people/CapsLok/sounds/204946/) | 1.328 | 0.220 |
+| hammer1 | [Hammering_Wood.wav · CapsLok](https://freesound.org/people/CapsLok/sounds/204946/) | 1.663 | 0.230 |
+| hammer2 | [Hammering_Wood.wav · CapsLok](https://freesound.org/people/CapsLok/sounds/204946/) | 5.354 | 0.210 |
+| hammer3 | [Hammering_Wood.wav · CapsLok](https://freesound.org/people/CapsLok/sounds/204946/) | 7.398 | 0.240 |
+| thump | [Thump.ogg · egomassive](https://freesound.org/people/egomassive/sounds/536768/) | 0.165 | 0.258 |
+| slap | [Punch Wood Table · Blazewasbored](https://freesound.org/people/Blazewasbored/sounds/569495/) | 0.008 | 0.177 |
+| split0 | [Wood panel board cracking snapping · LampEight](https://freesound.org/people/LampEight/sounds/400638/) | 10.790 | 0.236 |
+| split1 | [Wood panel board cracking snapping · LampEight](https://freesound.org/people/LampEight/sounds/400638/) | 11.177 | 0.235 |
+| woodFall | [Falling Plank.MP3 · Relenzo2](https://freesound.org/people/Relenzo2/sounds/376035/) | 18.087 | 0.193 |
+| woodBounce | [Falling Plank.MP3 · Relenzo2](https://freesound.org/people/Relenzo2/sounds/376035/) | 2.384 | 0.167 |
+| ammo | [Loading bullets into Sauer 404 mag.wav · moosegravy](https://freesound.org/people/moosegravy/sounds/431830/) | 6.765 | 0.422 |
+
+### Перелезание и приземление
+
+| Событие | Запись и автор | Фрагменты в файлах игры |
+|---|---|---|
+| Ладонь опирается на деревянную кромку | [Wooden staff hitting hand · eveninx](https://freesound.org/people/eveninx/sounds/434979/) | brace0–2, с 3,948, 8,426 и 10,148 с. Смягчена атака звука, добавлен шорох рукава |
+| Колено и одежда скользят мимо рамы | [Fabric Rustle and Shuffle · khenshom](https://freesound.org/people/khenshom/sounds/527698/) | scrub0–2, с 33,850, 35,924 и 39,807 с. Другие участки той же записи использованы для рукавов |
+| Ботинки касаются твёрдого пола | [Mountain Boots Rock Jump Sequence · Nox_Sound](https://freesound.org/people/Nox_Sound/sounds/558477/) | boots0–2, с 0,460, 1,993 и 6,505 с. Взята только часть приземления без разбега |
+| Низкий удар толстяка | [Thump · Macif](https://freesound.org/people/Macif/sounds/207824/) | drop0–2, основа с 0,113 с поверх трёх более низко звучащих фрагментов ботинок. Сведено в один эффект для одного касания |
+
+### Машина и шлагбаум
+
+| Событие | Автор и источник Freesound | Файлы в public, начало фрагмента |
+|---|---|---|
+| Ручка, открывание и закрывание двери | [NachtmahrTV · 556689](https://freesound.org/people/NachtmahrTV/sounds/556689/) | doorOpen 0,658 с и doorClose 3,342 с |
+| Поворот ключа и пуск | [RutgerMuller · 50898](https://freesound.org/people/RutgerMuller/sounds/50898/) | starter 0,082 с |
+| Холостой ход, подхват и тяга двигателя Pontiac | [weyhingj · 144068](https://freesound.org/people/weyhingj/sounds/144068/) | idle 37,25 с, rev 64,56 с и engineLoad 86,2 с |
+| Шины во дворе и на дороге | [seth-m · 341069](https://freesound.org/people/seth-m/sounds/341069/) | tyreStone 0,36 с и tyreRoad 4,54 с. Для асфальта использована приглушённая полоса той же записи |
+| Раскол стрелы и металлический дребезг при отскоке | [bouncyballblue · 534158](https://freesound.org/people/bouncyballblue/sounds/534158/) | barrier 0,035 с и gateRattle 0,531 с |
+| Удар упавших обломков о землю | [xkeril · 703248](https://freesound.org/people/xkeril/sounds/703248/) | gateFall 0,016 с |
+
+### Гроза и лес
+
+| Локальный файл в public | Название и автор, ссылка на карточку CC0 | Начало + длительность в секундах по HQ MP3 |
+|---|---|---|
+| stormForest.m4a | [Forest Rainstorm 01 — rifualk](https://freesound.org/people/rifualk/sounds/648474/) | 2.60 + 16 |
+| stormRoof.m4a | [rainonmetalroofloop2.wav — blurplenoise](https://freesound.org/people/blurplenoise/sounds/697519/) | 4.35 + 19 |
+| stormYard.m4a | [Heavy Rain Downpour — Alex_hears_things](https://freesound.org/people/Alex_hears_things/sounds/812615/) | 20 + 16 |
+| stormNear.pcm и stormRoll.pcm | [Distant Thunder 4 — Fission9](https://freesound.org/people/Fission9/sounds/581125/) | 4.418 + 5.05 и 16.25 + 2.87 |
+| stormFar.pcm | [Extremely distant thunder — supercell10](https://freesound.org/people/supercell10/sounds/393634/) | 8.85 + 3.95 |
+| stormBranch0–2.pcm | [Branches being snapped — KieranKeegan](https://freesound.org/people/KieranKeegan/sounds/434555/) | 3.407 + 0.415, 10.471 + 0.332, 25.923 + 0.410 |
+| stormSplash0–3.pcm | [running through a puddle — launemax](https://freesound.org/people/launemax/sounds/249930/) | 1.040 + 0.256, 1.740 + 0.296, 2.065 + 0.303, 2.780 + 0.370 |
+
+### Голоса
+
+| Файл в public | Автор и оригинал Freesound | Интервал, с | Лицензия |
+|---|---|---|---|
+| voIdle0.pcm | [Diramus · 426409](https://freesound.org/people/Diramus/sounds/426409/) | 0.860–2.840 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voIdle1.pcm | [Mr_Maple2678 · 847400](https://freesound.org/people/Mr_Maple2678/sounds/847400/) | 1.940–3.420 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voIdle2.pcm | [roisin.gleeson · 653103](https://freesound.org/people/roisin.gleeson/sounds/653103/) | 22.820–24.190 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voIdle3.pcm | [mrh4hn · 426628](https://freesound.org/people/mrh4hn/sounds/426628/) | 2.040–3.860 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voIdle4.pcm | [Mr_Maple2678 · 847400](https://freesound.org/people/Mr_Maple2678/sounds/847400/) | 3.740–4.990 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voIdle5.pcm | [soykevin · 213509](https://freesound.org/people/soykevin/sounds/213509/) | 0.400–0.990 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voIdle6.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 22.250–23.940 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voIdle7.pcm | [roisin.gleeson · 653103](https://freesound.org/people/roisin.gleeson/sounds/653103/) | 15.530–17.340 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voIdle8.pcm | [Diramus · 426409](https://freesound.org/people/Diramus/sounds/426409/) | 5.280–7.230 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voFast0.pcm | [Mr_Maple2678 · 847400](https://freesound.org/people/Mr_Maple2678/sounds/847400/) | 13.010–13.890 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voFast1.pcm | [Mr_Maple2678 · 847400](https://freesound.org/people/Mr_Maple2678/sounds/847400/) | 19.110–19.870 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voFast2.pcm | [Huminaatio · 219103](https://freesound.org/people/Huminaatio/sounds/219103/) | 22.060–22.910 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voHeavy0.pcm | [Mr_Maple2678 · 847400](https://freesound.org/people/Mr_Maple2678/sounds/847400/) | 26.410–27.930 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voHeavy1.pcm | [giddster · 416047](https://freesound.org/people/giddster/sounds/416047/) | 5.040–6.510 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voHeavy2.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 15.100–16.290 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voHeavy3.pcm | [roisin.gleeson · 653103](https://freesound.org/people/roisin.gleeson/sounds/653103/) | 31.770–33.860 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voAttack0.pcm | [OwNathan · 754438](https://freesound.org/people/OwNathan/sounds/754438/) | 0.090–0.940 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voAttack1.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 20.550–21.180 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voAttack2.pcm | [giddster · 416042](https://freesound.org/people/giddster/sounds/416042/) | 3.540–4.170 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voAttack3.pcm | [Nox_Sound · 474651](https://freesound.org/people/Nox_Sound/sounds/474651/) | 2.310–2.870 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voLunge0.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 5.870–6.750 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voLunge1.pcm | [Nox_Sound · 474651](https://freesound.org/people/Nox_Sound/sounds/474651/) | 1.270–1.890 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voCrush0.pcm | [Kodack · 257358](https://freesound.org/people/Kodack/sounds/257358/) | 18.110–18.980 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voCrush1.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 19.480–20.370 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voDie0.pcm | [Blankened · 554443](https://freesound.org/people/Blankened/sounds/554443/) | 0.045–0.970 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voDie1.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 62.560–63.930 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voDie2.pcm | [bananplyte · 452346](https://freesound.org/people/bananplyte/sounds/452346/) | 0.010–0.790 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voDie3.pcm | [Diramus · 426409](https://freesound.org/people/Diramus/sounds/426409/) | 7.270–8.350 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voFuse0.pcm | [giddster · 416045](https://freesound.org/people/giddster/sounds/416045/) | 2.240–3.740 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voFuse1.pcm | [giddster · 416047](https://freesound.org/people/giddster/sounds/416047/) | 3.120–4.600 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voCry0.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 53.380–54.860 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voCry1.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 4.120–5.520 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voBoss0.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 39.140–41.270 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voBoss1.pcm | [bananplyte · 452348](https://freesound.org/people/bananplyte/sounds/452348/) | 3.170–5.110 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voRush0.pcm | [Kodack · 257358](https://freesound.org/people/Kodack/sounds/257358/) | 10.210–11.560 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voRush1.pcm | [robert18productions · 634699](https://freesound.org/people/robert18productions/sounds/634699/) | 0.250–1.550 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voSmash0.pcm | [ArriGD · 144002](https://freesound.org/people/ArriGD/sounds/144002/) | 0.010–1.145 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| voSmash1.pcm | [Kodack · 257358](https://freesound.org/people/Kodack/sounds/257358/) | 20.240–21.110 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
