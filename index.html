@@ -68,12 +68,16 @@
       const dt=now-last;last=now;n++;
       worst=Math.max(worst,dt);peak=Math.max(peak,dt);if(dt>50)long++;
       if(now-start>=700){
-        const scene=state===5?"Интро "+story.toFixed(1):state===6?"Игра":"G37";
+        const scene=state>=100?"Тест "+(state-99):state===5?"Интро "+story.toFixed(1):state===6?"Игра":"G37";
         hud.textContent=scene+" · "+Math.round(n*1000/(now-start))+" FPS · "+Math.round(worst)+"/"+Math.round(peak)+" мс · >50 "+long+" · "+canvas.width+"×"+canvas.height+" Q"+(tier+1);
         start=now;n=worst=0;
       }
     };
   }
+  // Optional mobile comparison on the same handset. No persistent preference.
+  const pixels=new URLSearchParams(location.search).get("pixels");
+  const mobile=navigator.maxTouchPoints>0||Math.min(innerWidth,innerHeight)<510;
+  const cap=pixels==="low"?1:pixels==="high"?1.65:mobile?1.35:1.75;
   const config={
     dataUrl:"Build/Web.data.unityweb",
     frameworkUrl:"Build/Web.framework.js.unityweb",
@@ -82,7 +86,7 @@
     companyName:"Garage",
     productName:"Zombie Survival",
     productVersion:"21.0.0",
-    devicePixelRatio:Math.min(navigator.maxTouchPoints>0||Math.min(innerWidth,innerHeight)<510?1.35:1.75,window.devicePixelRatio||1),
+    devicePixelRatio:Math.min(cap,window.devicePixelRatio||1),
     autoSyncPersistentDataPath:true,
     matchWebGLToCanvasSize:true
   };
