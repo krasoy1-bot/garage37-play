@@ -139,7 +139,10 @@ canvas.garageMeasure=(s,quality,clock,e)=>{
  if(t>=nextStamp){
   nextStamp=t+300;
   panel.hidden=!bootTime||phase!==0||s!==0||innerHeight>innerWidth;
-  read.style.top=s>=100?(s===100?'calc(24vh + env(safe-area-inset-top))':'calc(13vh + env(safe-area-inset-top))'):s===5?'calc(13vh + env(safe-area-inset-top))':'calc(4px + env(safe-area-inset-top))';read.hidden=phase===3||innerHeight>innerWidth||(!phase&&s===0&&options.get('perf')!=='1');
+  const lab=s>=100,big=innerWidth/innerHeight>=2.12;
+  read.style.top=lab?(big?'calc(24vh + env(safe-area-inset-top))':'calc(34vh + env(safe-area-inset-top))'):s===5?'calc(13vh + env(safe-area-inset-top))':'calc(4px + env(safe-area-inset-top))';
+  read.style.left=lab?'auto':'50%';read.style.right=lab?'max(10px,env(safe-area-inset-right))':'auto';read.style.transform=lab?'none':'translateX(-50%)';
+  read.hidden=phase===3||innerHeight>innerWidth||(!phase&&s===0&&options.get('perf')!=='1');
   if(runNow&&s===0&&bootTime&&t-bootTime>650&&innerWidth>innerHeight){runNow=false;request(Math.min(14,Math.max(1,parseInt(options.get('rounds'),10)||1)))}
   if(!read.hidden){
    const b=history.slice(0,filled).sort();const sum=b.reduce((x,y)=>x+y,0);
