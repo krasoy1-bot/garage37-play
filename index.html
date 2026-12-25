@@ -118,7 +118,7 @@
         const r=report();
         const timing=state===6||state>=100?"Вход "+r.enter+" · выстрел "+(r.shot||"–")+" · попадание "+(r.hit||"–")+" · гибель "+(r.death||"–")+" мс":
           "Загрузка "+loaderMs+" · первый кадр "+firstMs+" · меню "+readyMs+" мс";
-        hud.textContent="V9.6 · "+scene+" · "+Math.round(n*1000/(now-start))+" FPS · P95/99 "+r.p95+"/"+r.p99+" · пик "+r.peakMs+" мс · >50 "+long+" · "+canvas.width+"×"+canvas.height+" Q"+(tier+1)+"\n"+timing;
+        hud.textContent="V9.7 · "+scene+" · "+Math.round(n*1000/(now-start))+" FPS · P95/99 "+r.p95+"/"+r.p99+" · пик "+r.peakMs+" мс · >50 "+long+" · "+canvas.width+"×"+canvas.height+" Q"+(tier+1)+"\n"+timing;
         start=now;n=0;
       }
     };
@@ -146,7 +146,7 @@
     document.documentElement.dataset.unity="error";
   }
   // Pages keeps stable filenames. Version all four URLs together between releases.
-  const rev=location.hostname==="krasoy1-bot.github.io"?"?rev=96":"";
+  const rev=location.hostname==="krasoy1-bot.github.io"?"?rev=97":"";
   if(rev)for(const key of ["dataUrl","frameworkUrl","codeUrl"])config[key]+=rev;
   const loader=document.createElement("script");
   loader.src="Build/Web.loader.js"+rev;
