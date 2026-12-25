@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1217">
+<title>Zombie Survival · Автомастерская</title>
+<style>
+  * { box-sizing:border-box; }
+  html,body,#unity-canvas { width:100%; height:100%; margin:0; overflow:hidden; background:#0b1217;
+    overscroll-behavior:none; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  #unity-canvas { position:fixed; inset:0; display:block; outline:none; }
+  #garage-insets { position:fixed; inset:0; visibility:hidden; pointer-events:none;
+    padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
+  #boot { position:fixed; inset:0; display:grid; place-content:center; text-align:center; pointer-events:auto;
+    font:500 14px/1.45 system-ui,sans-serif; color:#e9e2d9; background:radial-gradient(ellipse at center,#213038,#090d11); }
+  #boot[hidden] {display:none}
+  strong {font:bold clamp(22px,6vmin,44px) system-ui,sans-serif; letter-spacing:.07em}
+  #status { max-width:80vw; margin-top:1.1em; }
+  progress {width:100%; height:6px; accent-color:#efae61; margin-top:12px;}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="0" aria-label="Zombie Survival"></canvas>
+<div id="garage-insets" aria-hidden="true"></div>
+<div id="boot" role="status"><strong>ZOMBIE SURVIVAL</strong><span id="status">Загрузка мастерской</span><progress value="0" max="1"></progress></div>
+<script>
+(function () {
+  const canvas=document.getElementById("unity-canvas");
+  const boot=document.getElementById("boot");
+  const bar=boot.querySelector("progress");
+  const probe=document.getElementById("garage-insets");
+  const insets=[0,0,0,0];
+  let frame=0;
+  function resize() {
+    frame=0;
+    const view=window.visualViewport;
+    const w=view?view.width:window.innerWidth, h=view?view.height:window.innerHeight;
+    if (!(w>0 && h>0)) return;
+    canvas.style.width=w+"px";
+    canvas.style.height=h+"px";
+    const style=getComputedStyle(probe);
+    [style.paddingLeft,style.paddingBottom,style.paddingRight,style.paddingTop].forEach((v,i)=>{
+      insets[i]=Math.max(0,parseFloat(v)||0)/(i%2?h:w);
+    });
+  }
+  // Pixel ratio and drawing buffer can change independently of the CSS viewport.
+  canvas.garageInset=function(i) { return (insets[i]||0)*(i%2?canvas.height:canvas.width); };
+  function schedule(){if(!frame)frame=requestAnimationFrame(resize);}
+  window.addEventListener("resize",schedule);
+  window.addEventListener("pageshow",schedule);
+  window.addEventListener("orientationchange",()=>{schedule();setTimeout(schedule,320);});
+  if(window.visualViewport)window.visualViewport.addEventListener("resize",schedule);
+  if(window.ResizeObserver)new ResizeObserver(schedule).observe(probe);
+  canvas.addEventListener("contextmenu",event=>event.preventDefault());
+  resize();
+  // Keep the cover until Unity has rendered the first menu frame. The loader
+  // promise can resolve well before Start() and the first WebGL draws.
+  let loaded=false, frames=0, loaderMs=0, firstMs=0, readyMs=0;
+  function showMenu(){
+    if(!loaded||frames<2)return;
+    readyMs=Math.round(performance.now());
+    boot.hidden=true;
+    document.documentElement.dataset.unity="ready";
+    schedule();
+    canvas.focus({preventScroll:true});
+  }
+  canvas.garageBoot=()=>{
+    if(++frames===1)firstMs=Math.round(performance.now());
+    if(frames===2){canvas.garageBoot=null;showMenu();}
+  };
+  // Only for ?perf=1. Use real Unity updates and retain the interval across
+  // scene changes. The first shot, hit and death can share a single frame.
+  if(new URLSearchParams(location.search).get("perf")==="1"){
+    const hud=document.createElement("output");
+    hud.style.cssText="position:fixed;z-index:99;top:calc(env(safe-area-inset-top) + 2px);left:50%;transform:translateX(-50%);background:#071019cf;color:#fff;padding:3px 6px;font:clamp(8px,1.02vw,11px) monospace;white-space:pre;text-align:center;pointer-events:none;border-radius:4px";
+    document.body.append(hud);
+    const history=new Uint16Array(240), bins=new Uint16Array(501);
+    let last=0,start=0,n=0,mode=-1,peak=0,long=0,cursor=0,used=0;
+    const windows=[0,0,0,0], maxima=[0,0,0,0];
+    function percentile(part){
+      let rank=Math.ceil(part*used);
+      for(let i=0;i<bins.length;i++)if((rank-=bins[i])<=0)return i;
+      return 0;
+    }
+    function reset(now){
+      start=now;n=peak=long=cursor=used=0;bins.fill(0);windows.fill(0);maxima.fill(0);
+    }
+    function report(){
+      return {loaderMs,firstMs,readyMs,state:mode,peakMs:Math.round(peak),long,
+        p95:percentile(.95),p99:percentile(.99),frames:used,enter:maxima[0],
+        shot:maxima[1],hit:maxima[2],death:maxima[3],width:canvas.width,height:canvas.height};
+    }
+    canvas.garageReport=report;
+    document.addEventListener("visibilitychange",()=>{last=0;windows.fill(0);});
+    canvas.garageMeasure=(state,tier,story,events)=>{
+      if(document.hidden||!readyMs)return;
+      const now=performance.now(),dt=last?now-last:0;
+      const entering=state!==mode;
+      if(entering){
+        reset(last||now);mode=state;
+        hud.textContent="";
+        hud.style.top=state>=100?"calc(env(safe-area-inset-top) + 13vh)":"calc(env(safe-area-inset-top) + 2px)";
+        windows[0]=now+300;
+      }else if(!last){start=now;n=0;}
+      last=now;
+      if(!dt)return;
+      for(let i=0;i<4;i++){
+        if(i>0&&(events&(1<<(i-1)))&&!maxima[i])windows[i]=now+300;
+        if(windows[i]&&now-dt<windows[i])maxima[i]=Math.max(maxima[i],Math.round(dt));
+      }
+      n++;peak=Math.max(peak,dt);if(dt>50)long++;
+      const bucket=Math.min(500,Math.round(dt));
+      if(used===history.length)bins[history[cursor]]--;else used++;
+      history[cursor]=bucket;bins[bucket]++;cursor=(cursor+1)%history.length;
+      if(now-start>=700){
+        const scene=state>=100?"Тест "+(state-99):state===5?"Интро "+story.toFixed(1):state===6?"Игра":"Меню";
+        const r=report();
+        const timing=state===6||state>=100?"Вход "+r.enter+" · выстрел "+(r.shot||"–")+" · попадание "+(r.hit||"–")+" · гибель "+(r.death||"–")+" мс":
+          "Загрузка "+loaderMs+" · первый кадр "+firstMs+" · меню "+readyMs+" мс";
+        hud.textContent="V9.9 · "+scene+" · "+Math.round(n*1000/(now-start))+" FPS · P95/99 "+r.p95+"/"+r.p99+" · пик "+r.peakMs+" мс · >50 "+long+" · "+canvas.width+"×"+canvas.height+" Q"+(tier+1)+"\n"+timing;
+        start=now;n=0;
+      }
+    };
+  }
+  // Optional mobile comparison on the same handset. No persistent preference.
+  const pixels=new URLSearchParams(location.search).get("pixels");
+  const mobile=navigator.maxTouchPoints>0||Math.min(innerWidth,innerHeight)<510;
+  const cap=pixels==="low"?1:pixels==="base"?1.35:pixels==="high"?1.65:mobile?1.45:1.75;
+  const config={
+    dataUrl:"Build/Web.data.unityweb",
+    frameworkUrl:"Build/Web.framework.js.unityweb",
+    codeUrl:"Build/Web.wasm.unityweb",
+    streamingAssetsUrl:"StreamingAssets",
+    companyName:"Garage",
+    productName:"Zombie Survival",
+    productVersion:"21.0.0",
+    devicePixelRatio:Math.min(cap,window.devicePixelRatio||1),
+    autoSyncPersistentDataPath:true,
+    matchWebGLToCanvasSize:true
+  };
+  function failed(error) {
+    console.error(error);
+    bar.hidden=true;
+    document.getElementById("status").textContent="Не удалось запустить игру. Обновите страницу и проверьте соединение.";
+    document.documentElement.dataset.unity="error";
+  }
+  // Pages keeps stable filenames. Version all four URLs together between releases.
+  const rev=location.hostname==="krasoy1-bot.github.io"?"?rev=99":"";
+  if(rev)for(const key of ["dataUrl","frameworkUrl","codeUrl"])config[key]+=rev;
+  const loader=document.createElement("script");
+  loader.src="Build/Web.loader.js"+rev;
+  loader.onerror=failed;
+  loader.onload=async function(){
+    try{
+      await createUnityInstance(canvas,config,p=>{bar.value=p;});
+      loaded=true;
+      loaderMs=Math.round(performance.now());
+      document.getElementById("status").textContent="Подготовка света и материалов";
+      showMenu();
+    }catch(e){failed(e);}
+  };
+  document.body.appendChild(loader);
+})();
+</script>
+</body>
+</html>
