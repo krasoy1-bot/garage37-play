@@ -48,10 +48,26 @@ let runNow=options.get('bench')==='1',beginAt=11925;
 let bootTime=0,passes=1,rounds=[],totals=[],duration=0,loops=0;
 const observe=new MutationObserver(()=>{if(document.documentElement.dataset.unity==='ready'){bootTime=now();observe.disconnect()}});
 observe.observe(document.documentElement,{attributes:true,attributeFilter:['data-unity']});
+let wakeToken=0,screenLock=null;
+function releaseScreen(){
+ wakeToken++;const hold=screenLock;screenLock=null;meter.wake='off';
+ if(hold)hold.release().catch(()=>{});
+}
+async function requestScreen(){
+ if(document.hidden||!navigator.wakeLock?.request||navigator.maxTouchPoints<1){meter.wake='unavailable';return}
+ const token=++wakeToken;
+ try{
+  const hold=await navigator.wakeLock.request('screen');
+  if(token!==wakeToken||document.hidden||!phase||phase===3){await hold.release();return}
+  screenLock=hold;meter.wake='on';
+  hold.addEventListener('release',()=>{if(screenLock===hold){screenLock=null;meter.wake='unavailable'}},{once:true});
+ }catch{if(token===wakeToken)meter.wake='unavailable'}
+}
+window.addEventListener('pagehide',releaseScreen);
 const dataKey='garage911.'+letter+'.last';
 function flag(x){if(phase&&phase<3&&!faults.includes(x))faults.push(x)}
 function displaySeries(box,stats){
- box.replaceChildren();
+ box.replaceChildren();const peers=[];
  for(const x of ['A','B','C']){
   const a=document.createElement('a'),caption=document.createElement('span'),path=new URL('../9.11-'+x.toLowerCase()+'/',location.href);
   if(options.has('pixels'))path.searchParams.set('pixels',options.get('pixels'));
@@ -60,8 +76,10 @@ function displaySeries(box,stats){
   let saved=null;try{saved=x===letter?stats:JSON.parse(localStorage.getItem('garage911.'+x+'.last'+(passes>1?'.long':'')))}catch{}
   let valid=saved?.valid&&saved?.series===passes&&saved?.version==='9.11';
   caption.textContent=!valid?x===letter?'Нет результата':'Открыть тест ↗':saved.buffer?.join('×')!==stats.buffer.join('×')||saved.quality!==stats.quality?'Другой экран или Q':fmt(saved.fps)+' FPS · P95 '+fmt(saved.p95);
+  if(valid&&x!==letter&&saved.buffer?.join('×')===stats.buffer.join('×')&&saved.quality===stats.quality)peers.push(x+' · '+fmt(saved.fps)+' FPS · P95 '+fmt(saved.p95)+' · P99 '+fmt(saved.p99)+' · пик '+fmt(saved.peak)+' · >50 '+saved.slow50+' · >100 '+saved.slow100);
   a.appendChild(caption);box.appendChild(a)
  }
+ return peers.length&&stats.valid?'\nПоследние на этом экране и Q'+stats.quality+'\n'+peers.join('\n'):'';
 }
 function nextRound(){
  raw=[];meter.raw=raw;prev=begin=0;lastWave=-1;nextStamp=0;tick=-1;filled=slot=0;samples=[];meter.phase=phase=1
@@ -75,17 +93,17 @@ const done=(t,w,k,h,n,d)=>{
   nextRound();cmd=3;return
  }
  shield.hidden=false;
- meter.phase=3;
+ releaseScreen();meter.phase=3;
  phase=3;live.hidden=panel.hidden=read.hidden=true;
  const sorted=totals.slice().sort((a,b)=>a-b),ms=Math.max(1,duration);
  const stats={build:letter,engine:label,version:'9.11',series:passes,rounds,tick:t,kills:k,hp:h,wave:w,valid:d===1&&!faults.length,verified:d===1,faults,elapsed:+ms.toFixed(1),frames:totals.length,fps:totals.length*1000/ms,p50:percentile(sorted,.5),p95:percentile(sorted,.95),p99:percentile(sorted,.99),peak:sorted.at(-1)||0,slow50:totals.filter(x=>x>50).length,slow100:totals.filter(x=>x>100).length,buffer:[canvas.width,canvas.height],quality:q+1,readyMs:Math.round(bootTime||first),samples,events,loss:meter.loss};
  meter.result=stats;
  if(stats.valid)try{localStorage.setItem(dataKey+(passes>1?'.long':''),JSON.stringify(stats))}catch{}
- displaySeries(result.querySelector('nav'),stats);
+ const peers=displaySeries(result.querySelector('nav'),stats);
  const trend=passes>1?' · круги '+loops+'/'+passes+' · P95 '+fmt(rounds[0].p95)+' → '+fmt(rounds.at(-1).p95)+' мс':'';
  const conclusion=stats.valid?'OK':faults.join(', ')||'расхождение';
- const txt=letter+' · '+label+' · '+stats.buffer.join('×')+' Q'+(q+1)+' · '+fmt(ms/1000)+' с · '+fmt(stats.fps)+' FPS · P50/95/99 '+[stats.p50,stats.p95,stats.p99].map(x=>fmt(x)).join('/')+' мс · пик '+fmt(stats.peak)+' · >50 '+stats.slow50+' · >100 '+stats.slow100+' · '+k+' / '+h+' HP · '+t+' · '+conclusion+trend+' · до меню '+fmt(stats.readyMs/1000)+' с';
- result.querySelector('h2').textContent=stats.valid?(passes===1?'Тест завершён':'Длительный тест завершён'):d===-1?'Проверить прохождение':'Повтори без переключения вкладки';
+ const txt=letter+' · '+label+' · '+stats.buffer.join('×')+' Q'+(q+1)+' · '+fmt(ms/1000)+' с · '+fmt(stats.fps)+' FPS · P50/95/99 '+[stats.p50,stats.p95,stats.p99].map(x=>fmt(x)).join('/')+' мс · пик '+fmt(stats.peak)+' · >50 '+stats.slow50+' · >100 '+stats.slow100+' · '+k+' / '+h+' HP · '+t+' · '+conclusion+trend+' · до меню '+fmt(stats.readyMs/1000)+' с'+peers;
+ result.querySelector('h2').textContent=stats.valid?(passes===1?'Тест завершён':'Длительный тест завершён'):d===-1?'Проверить прохождение':'Тест прерван';
  result.querySelector('p').textContent='Волна '+w+'  ·  '+k+' убийств  ·  '+h+' HP  ·  '+fmt(ms/1000)+' с  ·  '+(passes>1?trend.substring(3):t+' шагов');
  result.querySelector('#meta911').textContent=stats.buffer.join('×')+'  Q'+(q+1);
  result.querySelector('#grid911').innerHTML=[['Кадров/с',fmt(stats.fps)],['P95, мс',fmt(stats.p95)],['P99, мс',fmt(stats.p99)],['Дольше 50 мс',stats.slow50]].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
@@ -94,9 +112,9 @@ const done=(t,w,k,h,n,d)=>{
  buttons[0].onclick=()=>reset(false);buttons[1].onclick=()=>reset(true);buttons[2].onclick=async()=>{try{await navigator.clipboard.writeText(txt);buttons[2].textContent='Скопировано'}catch{let t=document.createElement('textarea');t.value=txt;result.firstChild.appendChild(t);t.select()}};
  result.hidden=false;console.log('G37 COMPLETE',JSON.stringify(stats))
 };
-function request(n=1){if(phase||state!==0)return;passes=n;loops=duration=0;totals=[];rounds=[];faults=[];events=[0,0,0,0];nextRound();cmd=1;shield.hidden=false;live.querySelector('span').textContent='Подготовка…';panel.hidden=true;live.hidden=false;canvas.focus({preventScroll:true});window.g911sound?.()}
+function request(n=1){if(phase||state!==0)return;passes=n;loops=duration=0;totals=[];rounds=[];faults=[];events=[0,0,0,0];nextRound();cmd=1;requestScreen();shield.hidden=false;live.querySelector('span').textContent='Подготовка…';panel.hidden=true;live.hidden=false;canvas.focus({preventScroll:true});window.g911sound?.()}
 panel.querySelector('#run911').onclick=()=>request();panel.querySelector('#long911').onclick=()=>request(14);
-live.querySelector('button').onclick=()=>{cmd=2;meter.phase=phase=0;live.hidden=shield.hidden=true;prev=0;raw=[];faults=[];samples=[];events=[0,0,0,0];lastWave=-1;begin=0;tick=-1;nextStamp=0;canvas.focus({preventScroll:true})};
+live.querySelector('button').onclick=()=>{releaseScreen();cmd=2;meter.phase=phase=0;live.hidden=shield.hidden=true;prev=0;raw=[];faults=[];samples=[];events=[0,0,0,0];lastWave=-1;begin=0;tick=-1;nextStamp=0;canvas.focus({preventScroll:true})};
 const meter=window.g911={loss:0, state:-1,phase:0,raw,step(t,w,k,h,n,d){
  tick=t;this.tick=t;this.phase=phase;this.wave=w;this.kills=k;this.hp=h;this.actors=n;
  if(d&&phase!==3){done(t,w,k,h,n,d);return 0}
@@ -104,8 +122,8 @@ const meter=window.g911={loss:0, state:-1,phase:0,raw,step(t,w,k,h,n,d){
  if(phase===2&&w!==lastWave){samples.push([t,w,k,h,n]);lastWave=w}
  const a=cmd;cmd=0;return a
 }};
-document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden)flag('вкладка скрыта')});
-canvas.addEventListener('webglcontextlost',()=>{meter.loss++;flag('контекст WebGL потерян')});
+document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){flag('вкладка скрыта');releaseScreen()}});
+canvas.addEventListener('webglcontextlost',()=>{meter.loss++;flag('контекст WebGL потерян');if(phase===1||phase===2)done(tick,meter.wave,meter.kills,meter.hp,meter.actors,-2)});
 canvas.garageMeasure=(s,quality,clock,e)=>{
  const t=now();if(!first)first=t;
  const dt=last?t-last:0;last=t;
@@ -137,7 +155,7 @@ canvas.garageMeasure=(s,quality,clock,e)=>{
 const frame=window.requestAnimationFrame.bind(window),queue=new Map();let ticket=0,pending=false,next=0,prior=0;
 function dispatch(t){
  pending=false;
- const rate=state<0?0:phase===3||(!phase&&(state===0||state===7||state===8))?30:60;
+ const rate=state<0?0:phase===3?5:(!phase&&(state===0||state===7||state===8))?30:60;
  if(prior!==rate){prior=rate;next=0}
  if(rate===0||t+.45>=next){
   const period=1000/(rate||60);
